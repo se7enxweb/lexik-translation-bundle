@@ -139,14 +139,9 @@ class LexikTranslationExtension extends Extension implements PrependExtensionInt
             return;
         }
 
-        $rootDir = 'vendor/lexik/translation-bundle/Resources/views';
-
-        // Only symfony versions >= 3.3 include the kernel.project_dir parameter
-        if (Kernel::VERSION_ID >= 30300) {
-            $rootDir = '%kernel.project_dir%/'.$rootDir;
-        } else {
-            $rootDir = '%kernel.root_dir%/../'.$rootDir;
-        }
+        // The views of this bundle, wherever Composer installed it (the package is not always
+        // in vendor/lexik/translation-bundle, for example as se7enxweb/lexik-translation-bundle)
+        $rootDir = \dirname(__DIR__).'/Resources/views';
 
         $container->prependExtensionConfig('twig', [
             'paths' => [
